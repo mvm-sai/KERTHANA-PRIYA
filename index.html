@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=yes">
+  <title>Kerthana Priya | Animated Resume</title>
+  <!-- Google Fonts & Font Awesome 6 -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #eef2f7 0%, #dfe8f0 100%);
+      font-family: 'Inter', sans-serif;
+      padding: 1.25rem;
+      color: #1a2c3e;
+      line-height: 1.45;
+      min-height: 100vh;
+    }
+
+    /* main card */
+    .resume-card {
+      max-width: 580px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 2rem;
+      box-shadow: 0 25px 40px -14px rgba(0, 0, 0, 0.2), 0 0 0 1px rgba(140, 170, 190, 0.12);
+      overflow: hidden;
+      transition: transform 0.25s ease, box-shadow 0.3s ease;
+    }
+
+    .resume-card:hover {
+      box-shadow: 0 30px 45px -16px rgba(0, 0, 0, 0.25);
+    }
+
+    .resume-inner {
+      padding: 1.8rem 1.6rem 2.2rem;
+    }
+
+    /* ---------- ANIMATIONS ---------- */
+    @keyframes fadeSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(26px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes softGlow {
+      0% { border-left-color: #d9e2ec; box-shadow: 0 0 0 0 rgba(59,130,206,0); }
+      50% { border-left-color: #f97316; box-shadow: 0 2px 8px 0 rgba(249,115,22,0.12); }
+      100% { border-left-color: #d9e2ec; box-shadow: 0 0 0 0 rgba(59,130,206,0); }
+    }
+
+    .animate-section {
+      animation: fadeSlideUp 0.55s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+      opacity: 0;
+    }
+
+    /* staggered delays */
+    .delay-1 { animation-delay: 0.03s; }
+    .delay-2 { animation-delay: 0.08s; }
+    .delay-3 { animation-delay: 0.13s; }
+    .delay-4 { animation-delay: 0.18s; }
+    .delay-5 { animation-delay: 0.23s; }
+    .delay-6 { animation-delay: 0.28s; }
+    .delay-7 { animation-delay: 0.33s; }
+    .delay-8 { animation-delay: 0.38s; }
+    .delay-9 { animation-delay: 0.43s; }
+    .delay-10 { animation-delay: 0.48s; }
+
+    /* header & name */
+    .name-header {
+      margin-bottom: 1rem;
+      border-bottom: 2px solid #eef3f8;
+      padding-bottom: 1rem;
+    }
+    .name {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      background: linear-gradient(130deg, #1e3b4a, #2c6280);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      display: inline-block;
+    }
+    .grad-badge {
+      background: #eef2ff;
+      color: #f97316;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 0.25rem 0.85rem;
+      border-radius: 40px;
+      display: inline-block;
+      margin-left: 0.6rem;
+      vertical-align: middle;
+    }
+    .address-row {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      background: #f8fbfe;
+      padding: 0.85rem 1rem;
+      border-radius: 1.5rem;
+      margin: 1rem 0 1.2rem;
+      font-size: 0.85rem;
+    }
+    .address-row i {
+      color: #f97316;
+      width: 1.6rem;
+      font-size: 1rem;
+    }
+
+    /* section style */
+    .section {
+      margin-bottom: 1.8rem;
+      border-radius: 1.2rem;
+    }
+    .section-title {
+      font-size: 1.28rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-left: 4px solid #f97316;
+      padding-left: 0.9rem;
+      transition: border-left 0.25s;
+    }
+    .section-title i {
+      color: #f97316;
+      font-size: 1.2rem;
+    }
+    .section:hover .section-title {
+      border-left-width: 6px;
+      border-left-color: #3b82f6;
+    }
+
+    .objective-text {
+      background: #fefaf5;
+      padding: 1rem 1.2rem;
+      border-radius: 1.2rem;
+      font-size: 0.92rem;
+      line-height: 1.5;
+      border: 1px solid #f2e5d8;
+      color: #2c3f4f;
+    }
+
+    /* table wrapper (responsive) */
+    .table-wrapper {
+      overflow-x: auto;
+      border-radius: 1.2rem;
+      margin-top: 0.25rem;
+    }
+    .edu-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      border-radius: 1rem;
+      background: #fdfdfd;
+    }
+    .edu-table th {
+      background: #f1f6fa;
+      padding: 0.75rem 0.5rem;
+      font-weight: 700;
+      color: #1e4a6e;
+      border-bottom: 1px solid #e2eaf0;
+    }
+    .edu-table td {
+      padding: 0.7rem 0.5rem;
+      border-bottom: 1px solid #eceff3;
+      color: #2c4b66;
+      font-weight: 500;
+    }
+    .edu-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* skill chips */
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.4rem;
+    }
+    .skill-cat {
+      width: 100%;
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: #c2410c;
+      margin-top: 0.5rem;
+    }
+    .skill-tag {
+      background: #eff3f8;
+      padding: 0.4rem 1rem;
+      border-radius: 40px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: #1f4662;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .skill-tag i {
+      font-size: 0.7rem;
+      color: #f97316;
+    }
+    .skill-tag:hover {
+      background: #e2eaf2;
+      transform: translateY(-2px);
+    }
+
+    /* internship & project cards */
+    .exp-item, .project-item {
+      background: #ffffff;
+      border-radius: 1.2rem;
+      padding: 0.9rem 1rem;
+      margin-bottom: 1rem;
+      border: 1px solid #e6edf2;
+      transition: all 0.25s;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+    .exp-item:hover, .project-item:hover {
+      border-color: #f9cfb5;
+      background: #fefefc;
+      transform: translateY(-3px);
+      box-shadow: 0 12px 18px -12px rgba(0,0,0,0.08);
+    }
+    .exp-title, .project-title {
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      align-items: baseline;
+      margin-bottom: 0.6rem;
+    }
+    .exp-company, .project-stack {
+      font-weight: 600;
+      font-size: 0.7rem;
+      background: #fff1e6;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      color: #c2410c;
+    }
+    .exp-desc, .project-desc {
+      font-size: 0.85rem;
+      color: #2c4b63;
+      padding-left: 0.2rem;
+    }
+    .exp-desc li, .project-desc li {
+      margin-bottom: 0.45rem;
+      display: flex;
+      gap: 0.6rem;
+      align-items: baseline;
+      list-style: none;
+    }
+    .exp-desc li i, .project-desc li i {
+      color: #f97316;
+      font-size: 0.7rem;
+      min-width: 18px;
+      margin-top: 0.2rem;
+    }
+
+    /* strengths & hobbies */
+    .strength-list, .hobby-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      margin-top: 0.5rem;
+    }
+    .strength-item, .hobby-item {
+      background: #f1f6fd;
+      padding: 0.45rem 1rem;
+      border-radius: 60px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .strength-item i, .hobby-item i {
+      color: #f97316;
+    }
+
+    /* personal details grid */
+    .personal-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      background: #fafbfd;
+      padding: 1rem;
+      border-radius: 1.2rem;
+    }
+    .personal-chip {
+      background: white;
+      border-radius: 40px;
+      padding: 0.35rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .declaration {
+      font-style: italic;
+      background: #fefaf0;
+      padding: 1rem;
+      border-radius: 1rem;
+      font-size: 0.8rem;
+      margin: 1rem 0 0.8rem;
+      border-left: 3px solid #f97316;
+    }
+    hr {
+      margin: 0.8rem 0;
+      border: none;
+      height: 1px;
+      background: linear-gradient(to right, #d4e2ec, transparent);
+    }
+    .footer-signature {
+      text-align: center;
+      font-size: 0.75rem;
+      margin-top: 1.2rem;
+      letter-spacing: 0.5px;
+      font-weight: 500;
+      color: #6e8da3;
+    }
+
+    @media (max-width: 480px) {
+      .resume-inner {
+        padding: 1.3rem;
+      }
+      .name {
+        font-size: 1.7rem;
+      }
+      .section-title {
+        font-size: 1.18rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="resume-card">
+  <div class="resume-inner">
+    
+    <!-- HEADER with name + address -->
+    <div class="name-header animate-section delay-1">
+      <div>
+        <span class="name">KERTHANA PRIYA</span>
+        <span class="grad-badge"><i class="fas fa-graduation-cap"></i> CS Graduate</span>
+      </div>
+      <div class="address-row">
+        <i class="fas fa-map-pin"></i>
+        <span>34/1, Deenavel Nagar, M. Vadipatti, Dindigul - 624211, Tamil Nadu</span>
+      </div>
+    </div>
+
+    <!-- CAREER OBJECTIVE -->
+    <div class="section animate-section delay-2">
+      <div class="section-title"><i class="fas fa-bullseye"></i> Career Objective</div>
+      <div class="objective-text">
+        Motivated, detail-oriented, and highly adaptable Computer Science graduate seeking an entry-level position as a Software Engineer, Web Developer, or Technical Associate in a reputed organization. Aiming to leverage a solid foundational background in software development, web frameworks, and database management systems to contribute effectively to enterprise projects while continuously sharpening technical competency.
+      </div>
+    </div>
+
+    <!-- ACADEMIC QUALIFICATIONS (table) -->
+    <div class="section animate-section delay-3">
+      <div class="section-title"><i class="fas fa-university"></i> Academic Qualifications</div>
+      <div class="table-wrapper">
+        <table class="edu-table">
+          <thead>
+            <tr><th>Degree / Course</th><th>Institution & Board</th><th>Year</th><th>Aggregate</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>B.Sc. Computer Science</td><td>Govt Arts College for Women, Nilakottai (Mother Teresa Women's University)</td><td>2026*</td><td>82% (Upto 5th Sem)</td></tr>
+            <tr><td>Higher Secondary Certificate (HSC)</td><td>N.S.V.V. Girls Hr. Sec. School, Pattiveeranpatti (State Board)</td><td>2023</td><td>79%</td></tr>
+            <tr><td>SSLC</td><td>N.S.V.V. Girls Hr. Sec. School, Pattiveeranpatti (State Board)</td><td>2021</td><td>Pass</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="font-size: 0.7rem; color: #6b8aa3; margin-top: 0.4rem;">*Result Awaited</div>
+    </div>
+
+    <!-- TECHNICAL SKILLS (detailed chips) -->
+    <div class="section animate-section delay-4">
+      <div class="section-title"><i class="fas fa-laptop-code"></i> Technical Skills</div>
+      <div class="skills-grid">
+        <div class="skill-cat"><i class="fas fa-terminal"></i> Programming Languages</div>
+        <div><span class="skill-tag"><i class="fab fa-java"></i> Java</span> <span class="skill-tag"><i class="fab fa-cuttlefish"></i> C++</span> <span class="skill-tag"><i class="fab fa-cuttlefish"></i> C</span> <span class="skill-tag"><i class="fab fa-python"></i> Python (Basic)</span></div>
+        <div class="skill-cat"><i class="fas fa-globe"></i> Web Technologies</div>
+        <div><span class="skill-tag">HTML5</span> <span class="skill-tag">CSS3</span> <span class="skill-tag">PHP</span></div>
+        <div class="skill-cat"><i class="fas fa-database"></i> Database Management</div>
+        <div><span class="skill-tag">MySQL</span> <span class="skill-tag">Basic DBMS Concepts</span></div>
+        <div class="skill-cat"><i class="fas fa-tasks"></i> Productivity & Additional</div>
+        <div><span class="skill-tag"><i class="fas fa-file-alt"></i> MS Office</span> <span class="skill-tag"><i class="fas fa-keyboard"></i> English Typing (Certified)</span> <span class="skill-tag"><i class="fas fa-drafting-compass"></i> Full-Stack Wireframing</span> <span class="skill-tag"><i class="fas fa-shield-alt"></i> System Security Logic</span></div>
+      </div>
+    </div>
+
+    <!-- INTERNSHIP EXPERIENCE -->
+    <div class="section animate-section delay-5">
+      <div class="section-title"><i class="fas fa-briefcase"></i> Internship Experience</div>
+      <div class="exp-item">
+        <div class="exp-title">
+          <span>Web Designing Intern</span>
+          <span class="exp-company"><i class="fas fa-building"></i> Sai Institution Innovation | 3 Months (2025)</span>
+        </div>
+        <ul class="exp-desc">
+          <li><i class="fas fa-check-circle"></i> Engineered and styled interactive, clean, and responsive web application layouts utilizing HTML5, CSS3, and backend PHP logic.</li>
+          <li><i class="fas fa-check-circle"></i> Collaborated in a development environment to acquire hands-on exposure to full-cycle modern software industry methodologies and real-time testing frameworks.</li>
+          <li><i class="fas fa-check-circle"></i> Maintained rigorous attention to design wireframes, optimizing rendering architecture, content accuracy, and code structural hygiene.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ACADEMIC PROJECTS -->
+    <div class="section animate-section delay-6">
+      <div class="section-title"><i class="fas fa-microchip"></i> Academic Projects</div>
+      <div class="project-item">
+        <div class="exp-title">
+          <span>Detection and Prevention of User Misbehaviours in Digital Environments</span>
+          <span class="project-stack"><i class="fas fa-layer-group"></i> PHP | MySQL | Apache</span>
+        </div>
+        <ul class="project-desc">
+          <li><i class="fas fa-shield-virus"></i> Conceptualized and architected an advanced automated threat detection framework to capture anomalies and user behavioral malpractices within secure portals.</li>
+          <li><i class="fas fa-chart-line"></i> Programmed a rule-based real-time auditing and active monitoring script to continuously scan web session operations.</li>
+          <li><i class="fas fa-bell"></i> Created automated trigger events to instantaneously dispatch cautionary warning signals and programmatically suspend/block suspicious user accounts.</li>
+          <li><i class="fas fa-lock"></i> Significantly minimized internal application security vulnerabilities and mitigated runtime exploit threats.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- KEY STRENGTHS -->
+    <div class="section animate-section delay-7">
+      <div class="section-title"><i class="fas fa-medal"></i> Key Strengths</div>
+      <div class="strength-list">
+        <span class="strength-item"><i class="fas fa-brain"></i> Rapid learner & cognitive adaptability</span>
+        <span class="strength-item"><i class="fas fa-lightbulb"></i> Optimistic problem-solving</span>
+        <span class="strength-item"><i class="fas fa-search"></i> Meticulous logical & documentation detail</span>
+      </div>
+    </div>
+
+    <!-- HOBBIES & INTERESTS -->
+    <div class="section animate-section delay-8">
+      <div class="section-title"><i class="fas fa-heart"></i> Hobbies & Interests</div>
+      <div class="hobby-list">
+        <span class="hobby-item"><i class="fas fa-book-open"></i> Tech-literature & journals</span>
+        <span class="hobby-item"><i class="fas fa-code-branch"></i> Open-source web technologies</span>
+        <span class="hobby-item"><i class="fas fa-microchip"></i> Tinkering with coding modules</span>
+      </div>
+    </div>
+
+    <!-- PERSONAL DETAILS -->
+    <div class="section animate-section delay-9">
+      <div class="section-title"><i class="fas fa-id-card"></i> Personal Details</div>
+      <div class="personal-grid">
+        <span class="personal-chip"><i class="fas fa-father"></i> Father: Shri. Palpandis</span>
+        <span class="personal-chip"><i class="fas fa-cake-candles"></i> DOB: August 20, 2005</span>
+        <span class="personal-chip"><i class="fas fa-venus-mars"></i> Gender: Female</span>
+        <span class="personal-chip"><i class="fas fa-flag-checkered"></i> Nationality: Indian</span>
+        <span class="personal-chip"><i class="fas fa-language"></i> Languages: Tamil (Native), English (Professional)</span>
+      </div>
+    </div>
+
+    <!-- DECLARATION -->
+    <div class="section animate-section delay-10">
+      <div class="declaration">
+        <i class="fas fa-quote-left" style="margin-right: 8px; color:#f97316;"></i> I hereby solemnly declare that all the information and technical statements cited above are authentically true, valid, and accurate to the best of my knowledge, belief, and academic records.
+        <div style="margin-top: 0.7rem; font-weight: 500;">Place: M. Vadipatti, Dindigul &nbsp;&nbsp; Date: ___________</div>
+      </div>
+    </div>
+
+    <hr>
+    <!-- FOOTER with saicoder_ (replaced from "ready to innovate") -->
+    <div class="footer-signature">
+      <i class="fas fa-code" style="margin-right: 6px; animation: pulseCode 2s infinite;"></i> saicoder_
+    </div>
+  </div>
+</div>
+
+<style>
+  @keyframes pulseCode {
+    0% { opacity: 0.6; transform: scale(1);}
+    100% { opacity: 1; transform: scale(1.05);}
+  }
+  .footer-signature i {
+    animation: pulseCode 1.6s ease-in-out infinite alternate;
+  }
+  .edu-table th, .edu-table td {
+    text-align: left;
+  }
+  .personal-chip i {
+    width: 1.2rem;
+  }
+  .strength-item, .hobby-item, .personal-chip, .skill-tag {
+    transition: all 0.2s ease;
+  }
+  .strength-item:hover, .hobby-item:hover, .personal-chip:hover {
+    transform: translateY(-2px);
+    background: #eef2fc;
+    box-shadow: 0 5px 12px -8px rgba(0,0,0,0.1);
+  }
+  body {
+    -webkit-tap-highlight-color: transparent;
+  }
+</style>
+</body>
+</html>
